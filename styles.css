@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap');
+:root {
+  --ink:#1f1711; --parchment:#ece2c8; --paper:#f7f1df;
+  --gold:#c5a35a; --dark-gold:#84672f; --blood:#7e2828;
+  --green:#526b43; --blue:#3e6873; --line:#c7b995;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:Cairo,Tahoma,sans-serif; background:#16150f; color:var(--ink); overflow:hidden; }
+button { font-family:inherit; }
+.game { height:100vh; display:grid; grid-template-rows:58px 1fr 62px; background:#d9d0b6; }
+.topbar { display:flex; align-items:center; gap:14px; padding:8px 18px; background:linear-gradient(#30281e,#1d1914); color:#eee5cd; border-bottom:3px solid var(--gold); z-index:20; direction:ltr; }
+.realm-seal { direction:rtl; display:flex; align-items:center; gap:10px; margin-right:auto; }
+.seal { width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--blood);border:2px solid var(--gold);font-size:22px;box-shadow:0 2px 8px #0008; }
+.realm-name strong { display:block;color:#f4df9d;font-family:"Noto Naskh Arabic";font-size:16px; }
+.realm-name span { font-size:11px;color:#bbb197; }
+.resource { direction:rtl;min-width:80px;display:flex;align-items:center;gap:7px;background:#17140f88;border:1px solid #ffffff18;padding:6px 9px;border-radius:4px;font-size:13px; }
+.resource b { color:#f6d57f;margin-right:auto;direction:ltr; }
+.resource .icon { font-size:16px; }
+.world { position:relative;overflow:hidden; background:#9b9a74; }
+.map { position:absolute;inset:0;background:
+  radial-gradient(ellipse at 70% 55%,#99a06d 0 9%,transparent 9.5%),
+  radial-gradient(ellipse at 29% 35%,#879578 0 13%,transparent 13.5%),
+  linear-gradient(135deg,#7d8f65 0 20%,#9ba174 20% 42%,#7b8c68 42% 65%,#aaa981 65%); }
+.map:before { content:"";position:absolute;inset:-5%;opacity:.28;background:
+  repeating-radial-gradient(ellipse at 30% 20%,transparent 0 28px,#ede1a1 29px 31px),
+  repeating-radial-gradient(ellipse at 75% 70%,transparent 0 35px,#6d744e 36px 38px); }
+.county { position:absolute;width:126px;height:84px;border:2px solid #4c513999;border-radius:58% 42% 48% 52%;background:#aaac6e88;box-shadow:inset 0 0 24px #e5d79a55,0 3px 8px #3e442533;cursor:pointer;transition:.18s;display:grid;place-items:center;text-align:center;color:#352d20; }
+.county:hover { transform:scale(1.04);filter:brightness(1.07);z-index:3; }
+.county.owned { background:#bdad66cc;border-color:#d0ba69;box-shadow:0 0 16px #d7c17099,inset 0 0 18px #ede2a055; }
+.county.enemy { background:#9b7c6888;border-color:#745e51aa; }
+.county.selected { outline:3px solid #fff6b7;z-index:4; }
+.county-name { background:#f4eddaeb;border:1px solid #9a8d63;border-radius:3px;padding:3px 8px;font-size:12px;font-weight:700;box-shadow:0 2px 5px #0003; }
+.county-name small { display:block;font-size:9px;color:#70644f;font-weight:600; }
+.route { position:absolute;height:5px;background:#b7a77c88;border:1px solid #776a4f66;transform-origin:right center;border-radius:50%;pointer-events:none; }
+.left-panel,.right-panel { position:absolute;top:12px;bottom:12px;width:275px;background:#f1e8cfef;border:1px solid #9e9068;box-shadow:0 8px 24px #0005;z-index:10;border-radius:3px;overflow:hidden;backdrop-filter:blur(3px); }
+.left-panel { right:12px; } .right-panel { left:12px; }
+.panel-head { height:54px;background:linear-gradient(90deg,#31281d,#59462f,#31281d);color:#f2df9d;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:2px solid var(--gold); }
+.panel-head h2 { margin:0;font-family:"Noto Naskh Arabic";font-size:19px; }
+.panel-close { border:0;background:#ffffff12;color:#e8d7aa;width:28px;height:28px;border-radius:50%;cursor:pointer; }
+.panel-body { padding:12px;direction:rtl;overflow:auto;height:calc(100% - 54px); }
+.portrait-card { display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line); }
+.portrait { width:74px;height:74px;border:3px solid #a08a54;border-radius:3px;background:linear-gradient(145deg,#d6c49a,#8d8062);display:grid;place-items:center;font-size:43px; }
+.person h3 { margin:0 0 3px;font-family:"Noto Naskh Arabic";font-size:18px; }
+.person p { margin:0;font-size:11px;color:#766b55; }
+.stat-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0; }
+.stat { text-align:center;background:#dacfa9;padding:7px 3px;border:1px solid #b6a879;border-radius:3px;font-size:11px; }
+.stat b { display:block;font-size:15px;color:#614922; }
+.actions { display:grid;gap:7px;margin-top:11px; }
+.action { height:38px;border:1px solid #9e9068;border-radius:3px;background:linear-gradient(#f8f2df,#dfd2a9);cursor:pointer;color:#3c3224;font-weight:700;text-align:right;padding:0 10px;transition:.15s; }
+.action:hover { background:#fff8df;transform:translateX(-2px); }
+.action:disabled { opacity:.45;cursor:not-allowed;transform:none; }
+.log { direction:rtl;font-size:12px;line-height:1.6; }
+.log-item { padding:8px 4px;border-bottom:1px solid #d1c49e; }
+.log-item time { color:#81735c;font-size:10px;margin-left:5px; }
+.bottom { direction:ltr;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#292219,#17140f);border-top:2px solid #77643b;z-index:20; }
+.speed { direction:rtl;display:flex;background:#0d0c09;border:1px solid #655938;padding:3px;border-radius:4px; }
+.speed button { width:38px;height:38px;border:0;background:transparent;color:#cbbd96;cursor:pointer;border-radius:3px; }
+.speed button.active { background:#806a3e;color:#fff2b7; }
+.date { direction:rtl;min-width:220px;text-align:center;color:#ede1bc; }
+.date strong { display:block;font-family:"Noto Naskh Arabic";font-size:17px;color:#dcc98b; }
+.date span { font-size:11px;color:#9f967e; }
+.modal-backdrop { position:absolute;inset:0;background:#16140fa8;z-index:30;display:grid;place-items:center; }
+.modal { width:min(620px,90vw);max-height:80vh;overflow:auto;background:var(--paper);border:2px solid #a18a51;box-shadow:0 15px 50px #000a;padding:18px;border-radius:4px;direction:rtl; }
+.modal h2 { margin:0 0 12px;font-family:"Noto Naskh Arabic";border-bottom:1px solid var(--line); }
+.council { display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.vassal { border:1px solid #baaa80;background:#eadfb9;padding:10px;text-align:center;cursor:pointer;border-radius:3px; }
+.vassal:hover { background:#fff4cf; }
+.vassal .face { font-size:36px; }
+.toast { position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#292218ed;color:#f5e8bb;border:1px solid #a99055;padding:9px 16px;border-radius:3px;z-index:40;box-shadow:0 5px 15px #0005;font-size:12px;animation:toast 3s forwards; }
+@keyframes toast { 0%,75%{opacity:1} 100%{opacity:0} }
+@media(max-width:900px){ .resource:nth-of-type(n+5){display:none}.left-panel{width:230px}.right-panel{width:220px}.county{width:100px} }
+@media(max-width:650px){ .left-panel,.right-panel{width:210px}.resource{min-width:56px}.realm-name span{display:none}.county{width:82px;height:68px}.county-name{font-size:10px}.council{grid-template-columns:1fr 1fr} }
